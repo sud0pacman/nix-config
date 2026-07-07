@@ -1,0 +1,38 @@
+{
+  inputs = {
+    nixpkgs.url = "git+https://git.oss.uzinfocom.uz/xinux/nixpkgs?ref=nixos-unstable&shallow=1";
+
+    xinux-lib = {
+      url = "git+https://git.oss.uzinfocom.uz/xinux/lib?ref=main&shallow=1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    xinux-modules = {
+      url = "git+https://git.oss.uzinfocom.uz/xinux/modules?ref=main&shallow=1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-data = {
+      url = "git+https://git.oss.uzinfocom.uz/xinux/nix-data?ref=main&shallow=1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    uz-xkb = {
+      url = "git+https://git.oss.uzinfocom.uz/mirrors/uzbek-linux-keyboard?shallow=1";
+      flake = false;
+    };
+    home-manager.url = "github:nix-community/home-manager";
+  };
+
+  outputs = inputs:
+    inputs.xinux-lib.mkFlake {
+      inherit inputs;
+      src = ./.;
+
+      home-manager.backupFileExtension = "hm-backup";
+
+      channels-config.allowUnfree = true;
+      systems.modules.nixos = with inputs; [
+        nix-data.nixosModules.nix-data
+        xinux-modules.nixosModules.efiboot
+        xinux-modules.nixosModules.meta
+      ];
+    };
+}
