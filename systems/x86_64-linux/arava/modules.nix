@@ -1,4 +1,11 @@
-{ inputs, config, pkgs, lib, system, ... }:
+{
+  inputs,
+  config,
+  pkgs,
+  lib,
+  system,
+  ...
+}:
 {
   services.gnome.games.enable = true;
   modules.gaming.aagl = true;

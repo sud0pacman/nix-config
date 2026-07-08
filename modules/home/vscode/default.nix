@@ -1,4 +1,4 @@
-{pkgs, ...}:
+{ pkgs, ... }:
 let
   commonExtensions = with pkgs.vscode-extensions; [
     # Core
@@ -45,6 +45,13 @@ let
       };
     };
 
+    "[nix]" = {
+      "editor.defaultFormatter" = "jnoortheen.nix-ide";
+      "editor.formatOnSave" = true;
+    };
+
+    "nix.formatterPath" = "nixfmt";
+
     # Rust
     "rust-analyzer.completion.callable.snippets" = "fill_arguments";
     "rust-analyzer.checkOnSave.command" = "clippy";
@@ -67,17 +74,20 @@ in
     profiles = {
       # Default profile
       default = {
-        extensions = with pkgs.vscode-extensions; [] ++ commonExtensions;
+        extensions = with pkgs.vscode-extensions; [ ] ++ commonExtensions;
 
-        userSettings = {} // commonSettings;
+        userSettings = { } // commonSettings;
       };
 
       flutterman = {
-        extensions = with pkgs.vscode-extensions; [
-          # Dart & Flutter
-          dart-code.dart-code
-          dart-code.flutter
-        ] ++ commonExtensions;
+        extensions =
+          with pkgs.vscode-extensions;
+          [
+            # Dart & Flutter
+            dart-code.dart-code
+            dart-code.flutter
+          ]
+          ++ commonExtensions;
 
         userSettings = {
           # Dart & Flutter
@@ -92,7 +102,8 @@ in
             "editor.suggest.snippetsPreventQuickSuggestions" = false;
             "editor.extractMethodOnType" = true;
           };
-        } // commonSettings;
+        }
+        // commonSettings;
       };
     };
   };

@@ -3,15 +3,14 @@
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 { config, pkgs, ... }:
 {
-  imports =
-    [
-      # Include the results of the hardware scan.
-      ./hardware.nix
-      ./modules.nix
-      ./cloudflared
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware.nix
+    ./modules.nix
+    ./cloudflared
+  ];
 
-    # Define your hostname.
+  # Define your hostname.
   networking.hostName = "arava";
 
   # Select internationalisation properties.
@@ -28,14 +27,17 @@
   users.users."muhammad" = {
     isNormalUser = true;
     description = "muhammad";
-    extraGroups = [ "wheel" "networkmanager" "dialout" ];
+    extraGroups = [
+      "wheel"
+      "networkmanager"
+      "dialout"
+    ];
   };
-  
 
   # Allow unfree packages
   environment.sessionVariables.NIXPKGS_ALLOW_UNFREE = "1";
 
-    # List packages installed in system profile.
+  # List packages installed in system profile.
   environment.systemPackages = with pkgs; [
     libreoffice
     telegram-desktop
