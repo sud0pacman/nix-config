@@ -8,6 +8,7 @@
       # Include the results of the hardware scan.
       ./hardware.nix
       ./modules.nix
+      ./cloudflared
     ];
 
     # Define your hostname.
@@ -42,15 +43,12 @@
     vscode
     bazaar
     resources
-    rust-analyzer
-    nixd
-    nil
-    nixfmt
 
     # fonts
     iosevka
     nerd-fonts.jetbrains-mono
     nerd-fonts.fira-code
+    cloudflared
   ];
 
   system.stateVersion = "26.11";

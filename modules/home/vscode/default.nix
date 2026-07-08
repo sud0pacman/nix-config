@@ -10,6 +10,7 @@ let
     eamodio.gitlens
     esbenp.prettier-vscode
     oderwat.indent-rainbow
+    mkhl.direnv
 
     # Nix
     jnoortheen.nix-ide
