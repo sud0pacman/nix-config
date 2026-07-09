@@ -22,6 +22,12 @@
         User = "muhammad";
         ProxyCommand = "cloudflared access ssh --hostname %h";
       };
+
+      "github.com" = {
+        Hostname = "github.com";
+        User = "git";
+        IdentityFile = "/home/muhammad/.ssh/id_ed25519";
+      };
     };
   };
 

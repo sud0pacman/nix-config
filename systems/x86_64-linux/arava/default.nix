@@ -51,6 +51,10 @@
     nerd-fonts.jetbrains-mono
     nerd-fonts.fira-code
     cloudflared
+
+    # cli tools
+    fastfetch
+    tree
   ];
 
   system.stateVersion = "26.11";
