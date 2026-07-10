@@ -1,8 +1,4 @@
-{
-  pkgs,
-  ...
-}:
-{
+{pkgs, ...}: {
   home = {
     stateVersion = "26.11";
     username = "muhammad";
@@ -40,3 +36,4 @@
   programs.zsh.enable = true;
 }
 # xdg.configFile."mimeapps.list".force = true
+

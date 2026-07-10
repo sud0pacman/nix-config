@@ -5,8 +5,7 @@
   lib,
   system,
   ...
-}:
-{
+}: {
   services.gnome.games.enable = true;
   modules.gaming.aagl = true;
   modules.shell.colors = true;

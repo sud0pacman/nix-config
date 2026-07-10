@@ -12,6 +12,9 @@ let
     oderwat.indent-rainbow
     mkhl.direnv
 
+    # Vim mode
+    vscodevim.vim
+
     # Nix
     jnoortheen.nix-ide
 
@@ -31,6 +34,7 @@ let
     "update.mode" = "none";
     "telemetry.telemetryLevel" = "off";
     "editor.fontSize" = 14;
+    "chat.disableAIFeatures" = true;
 
     # Nix
     "nix.enableLanguageServer" = true;
@@ -62,6 +66,46 @@ let
 
     "chat.agent.enabled" = false;
     "terminal.integrated.initialHint" = false;
+
+    # Vim Mode
+    "vim.easymotion" = true;
+    "vim.incsearch" = true;
+    "vim.useSystemClipboard" = true;
+    "vim.useCtrlKeys" = true;
+    "vim.hlsearch" = true;
+    "vim.leader" = "<space>";
+
+    "vim.normalModeKeyBindings" = [
+      {
+        "before" = [
+          "leader"
+          "w"
+        ];
+        "commands" = [
+          "workbench.action.files.save"
+        ];
+      }
+
+      {
+        "before" = [
+          "leader"
+          "o"
+        ];
+        "commands" = [
+          "workbench.view.explorer"
+        ];
+      }
+
+      {
+        "before" = [
+          "leader"
+          "t"
+        ];
+        "commands" = [
+          "workbench.action.terminal.toggleTerminal"
+        ];
+      }
+    ];
   };
 in
 {

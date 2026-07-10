@@ -1,12 +1,8 @@
-{
-  ...
-}:
-let
+{...}: let
   # sopsFile = ../../../../secrets.yaml;
   # creds = builtins.readFile config.sops.secrets.cloudflared-creds.path;
   creds = /home/muhammad/.cloudflared/9b701aff-7730-4a5a-88a6-248d5ccc55d8.json;
-in
-{
+in {
   services.openssh = {
     enable = true;
     openFirewall = true;
@@ -14,14 +10,14 @@ in
       Protocol = 2;
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;
-      AllowUsers = [ "muhammad" ];
+      AllowUsers = ["muhammad"];
       MaxAuthTries = 3;
       UsePAM = true;
       PermitRootLogin = "no";
     };
   };
 
-  networking.firewall.allowedTCPPorts = [ 22 ];
+  networking.firewall.allowedTCPPorts = [22];
 
   users.users.muhammad = {
     openssh.authorizedKeys.keys = [
