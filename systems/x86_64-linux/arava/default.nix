@@ -5,7 +5,8 @@
   config,
   pkgs,
   ...
-}: {
+}:
+{
   imports = [
     # Include the results of the hardware scan.
     ./hardware.nix
@@ -58,6 +59,7 @@
     # cli tools
     fastfetch
     tree
+    element-desktop
   ];
 
   system.stateVersion = "26.11";
